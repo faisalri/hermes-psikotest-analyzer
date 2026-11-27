@@ -1,13 +1,3 @@
-Mantap, repository sudah ter-*clone* ke `D:\LEARNING\hermes-psikotest-analyzer`, struktur folder sudah terbuat, dan `.gitignore` sudah siap.
-
-Sekarang kita lanjut ke **tahap pembuatan `README.md` + `requirements.txt` + `config/settings.py**`, lalu menyusul modul inti (`core/` & `app.py`) secara bertahap agar rapi dan mudah Anda *test* di lokal.
-
----
-
-### Langkah 1: Buat `README.md` (Gaya Dokumentasi Khas Proyek Anda, *Header* Original, Arsitektur, Tech Stack & File Tree)
-
-Simpan konten berikut sebagai `D:\LEARNING\hermes-psikotest-analyzer\README.md`:
-
 ```markdown
 # Hermes Psikotest Analyzer 🎯⚡
 
