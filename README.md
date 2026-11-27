@@ -1,4 +1,3 @@
-```markdown
 # Hermes Psikotest Analyzer 🎯⚡
 
 A local, privacy-first **Streamlit** application for self-learning and performance review from online psychotest screen recordings. Upload a full video locally, automatically detect active test/subtest segments, solve questions independently first before comparing with your recorded answers, run a **Review Bot** sanity check (*"All code is SLOP, except mine"*), and save both a **Quick Preview** and a **Full Summary** (`.md` / `.txt`) locally without uploading raw videos to GitHub.
@@ -21,7 +20,7 @@ A local, privacy-first **Streamlit** application for self-learning and performan
 
 ## 🏗️ Project Architecture & Data Flow
 
-```text
+```
 Uploaded Full Video (.mp4 / .mkv) [Local Only]
         │
         ▼
