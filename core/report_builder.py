@@ -19,6 +19,17 @@ def _clean_text(text: str) -> str:
     return cleaned if cleaned else "N/A"
 
 
+def _format_duration(seconds: float) -> str:
+    """Formats elapsed duration into seconds, minutes, or hours."""
+    total_sec = max(0, int(round(seconds)))
+    if total_sec < 60:
+        return f"{seconds:.1f}s"
+
+    hours, rem = divmod(total_sec, 3600)
+    minutes, secs = divmod(rem, 60)
+    return f"{hours}h {minutes}m {secs}s" if hours > 0 else f"{minutes}m {secs}s"
+
+
 def generate_coaching_summary(
     segments: List[SubtestSegment],
     evaluations: List[QuestionEvaluation],
@@ -77,7 +88,7 @@ def build_reports(
       3) Subtest stats, improvements & study references
     """
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    elapsed_str = f"{elapsed_seconds:.1f}s"
+    elapsed_str = _format_duration(elapsed_seconds)
     total_q = len(evaluations)
     matches = sum(1 for e in evaluations if e.alignment_status == "MATCH")
     mismatches = sum(1 for e in evaluations if e.alignment_status == "MISMATCH")

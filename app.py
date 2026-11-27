@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import tempfile
 import time
 from pathlib import Path
@@ -95,6 +96,39 @@ ALLOWED_VIDEO_TYPES: List[str] = ["mp4", "mkv", "avi", "mov", "webm"]
 # 2. HELPER FUNCTIONS
 # ==============================================================================
 
+def format_elapsed_time(seconds: float) -> str:
+    """Formats elapsed duration into seconds, minutes, or hours."""
+    total_sec = max(0, int(round(seconds)))
+    if total_sec < 60:
+        return f"{seconds:.1f}s"
+
+    hours, rem = divmod(total_sec, 3600)
+    minutes, secs = divmod(rem, 60)
+
+    if hours > 0:
+        return f"{hours}h {minutes}m {secs}s"
+    return f"{minutes}m {secs}s"
+
+
+def _cleanup_local_temp_files(video_path_str: str | None) -> None:
+    """Removes temporary uploaded video directory and contents of temp_frames/."""
+    if video_path_str:
+        vid_path = Path(video_path_str)
+        temp_parent = vid_path.parent
+        if temp_parent.exists() and temp_parent.name.startswith("hermes_video_"):
+            shutil.rmtree(temp_parent, ignore_errors=True)
+
+    if TEMP_FRAMES_DIR.exists():
+        for child in TEMP_FRAMES_DIR.iterdir():
+            try:
+                if child.is_dir():
+                    shutil.rmtree(child, ignore_errors=True)
+                else:
+                    child.unlink(missing_ok=True)
+            except OSError:
+                continue
+
+
 def _init_session_state() -> None:
     if "analysis_bundle" not in st.session_state:
         st.session_state["analysis_bundle"] = None
@@ -105,8 +139,14 @@ def _init_session_state() -> None:
 
 
 def _clear_completed_run() -> None:
-    """Clears completed evaluation results & progress bar after user saves data."""
+    """Clears completed results, progress bar, temp video, and temp_frames/."""
+    saved_vid = st.session_state.get("saved_video_path")
+    _cleanup_local_temp_files(saved_vid)
+
     st.session_state["analysis_bundle"] = None
+    st.session_state["saved_video_path"] = None
+    st.session_state["saved_video_name"] = None
+
     progress_slot = st.session_state.pop("progress_slot", None)
     if progress_slot is not None:
         progress_slot.empty()
@@ -225,6 +265,7 @@ def _run_full_pipeline(
     )
 
     elapsed_seconds = round(time.perf_counter() - started_at, 2)
+    elapsed_formatted = format_elapsed_time(elapsed_seconds)
 
     quick_preview_md, full_summary_md = build_reports(
         video_name=video_name,
@@ -242,7 +283,7 @@ def _run_full_pipeline(
         full_summary_md=full_summary_md,
     )
 
-    prog_bar.progress(1.0, text=f"Completed in {elapsed_seconds:.1f}s.")
+    prog_bar.progress(1.0, text=f"Completed in {elapsed_formatted}.")
     return {
         "meta": meta,
         "elapsed_seconds": elapsed_seconds,
@@ -425,7 +466,7 @@ def main() -> None:
             clear_btn = btn_clear_col.button(
                 "Clear",
                 use_container_width=True,
-                help="Clear completed results and progress bar after saving outputs.",
+                help="Clear completed results, temp video, and temp_frames/ after saving outputs.",
             )
             if clear_btn:
                 _clear_completed_run()
@@ -460,7 +501,10 @@ def main() -> None:
     bundle = st.session_state.get("analysis_bundle")
     if bundle is not None:
         st.divider()
-        st.metric("Generation Time", f"{bundle.get('elapsed_seconds', 0.0):.1f}s")
+        st.metric(
+            "Generation Time",
+            format_elapsed_time(float(bundle.get("elapsed_seconds", 0.0))),
+        )
 
         tab_preview, tab_full, tab_feedback = st.tabs(
             [

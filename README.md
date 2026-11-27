@@ -18,7 +18,7 @@ A local, privacy-first **Streamlit** application for self-learning and performan
 
 ---
 
-## 🏗️ Project Architecture & Data Flow
+## 🧩 Project Architecture & Data Flow
 
 ```
 Uploaded Full Video (.mp4 / .mkv) [Local Only]
@@ -35,7 +35,7 @@ Uploaded Full Video (.mp4 / .mkv) [Local Only]
         │  ├─ Solve question objectively first (using past corrections if relevant)
         │  └─ Compare with video selection & diagnose approach/time gaps
         ▼
-[4] Review Bot ("Anti-SLOP" Sanity Gate)
+[4] Review Bot (Sanity Gate)
         │  └─ Flag low-confidence frames, logic mismatches, & manual-check items
         ▼
 [5] Report Builder & Local Exporter (.md / .txt)
