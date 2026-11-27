@@ -150,5 +150,3 @@ streamlit run app.py
 
 * **Self-Learning Only:** This tool is built for personal study, pattern reflection, and workflow evaluation—not for official psychometric scoring, IQ assessment, or HR evaluation.
 * **Visual & Watermark Caveat:** Small visual details, dense patterns, or screen watermarks may limit OCR/vision certainty; such items are flagged by the **Review Bot** for manual eye-check.
-
-```
