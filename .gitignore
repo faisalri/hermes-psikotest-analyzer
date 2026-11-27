@@ -1,0 +1,24 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Streamlit
+.streamlit/
+
+# Local test videos, extracted frames, and evaluation outputs
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+temp_frames/
+outputs/
+*.log
+
+# Local personal feedback / correction logs
+data/corrections.jsonl
